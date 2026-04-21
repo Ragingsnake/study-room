@@ -1,106 +1,61 @@
-﻿# Study Room
+# Study Room
 
-A collaborative study workspace built with React and Firebase.
+Archived React/Firebase study workspace prototype.
 
-It includes authentication, protected routes, a shared chat room, a scheduling module, and a quiz builder/player.
+This is an older project I built around 2 years ago to explore a collaborative study-room concept. It is mostly archived now, so I would treat it as a legacy portfolio piece rather than an actively maintained product.
 
-## Live Demo
+## What it contains
 
-- Planned URL: https://mineblow111.github.io/renew-studyRoom
-- Deployment command: npm run deploy
+- Email/password and Google authentication
+- Protected routes for authenticated users
+- A profile/sidebar dashboard layout
+- A shared chat room UI with Firestore-backed messages
+- A schedule/calendar module
+- A quiz module with question storage and timed play
+- Firebase Storage support for profile avatars
+- Local Firebase Emulator support for Auth, Firestore, and Storage
 
-If the URL is not live yet, run deployment from a machine with GitHub access to the target repository.
+## Current status
 
-## Test Account
+This project is not being actively developed.
 
-For portfolio demos, create a dedicated account in Firebase Authentication and share it in this section.
+It is best described as:
 
-Suggested demo account format:
+- an archived experimental project
+- a frontend-heavy prototype
+- a useful portfolio sample for showing React, Firebase, routing, and state management experience
 
-- Email: demo.studyroom@example.com
-- Password: DemoStudyRoom123!
-
-Do not commit real personal credentials.
-
-## Portfolio Summary
-
-This project demonstrates:
-
-- React component architecture with page-level routing
-- Firebase authentication (email/password + Google sign-in)
-- Protected routes based on auth state
-- Zustand-based user state management
-- Firestore integration for quiz data and real-time chat messages
-- Calendar scheduling UI with drag-and-drop support
-
-## Features
-
-### 1) Authentication and User Profiles
-
-- Register and login with email/password
-- Google login with popup provider
-- Optional profile avatar upload to Firebase Storage
-- User profile persisted in Firestore (`users` collection)
-
-### 2) Protected App Navigation
-
-- Unauthenticated users are redirected to login
-- Authenticated users can access Home, Chat, Schedule, and Quiz pages
-
-### 3) Real-Time Chat (Global Room)
-
-- Messages are loaded in real-time from Firestore
-- Users can send messages to a shared room
-- Message search by sender or message content
-
-### 4) Schedule Module
-
-- Day/week/month calendar views
-- Drag-and-drop event interaction
-- Event modal support with custom popup scaffold
-
-### 5) Quiz Module
-
-- Add quiz questions and options
-- Mark correct answers
-- Store and fetch questions from Firestore
-- Quiz play mode with timer and scoring
+If you show it in a portfolio, be clear that it is a legacy project and not a production app.
 
 ## Tech Stack
 
 - React 18
 - React Router 6
-- Firebase (Auth, Firestore, Storage)
+- Firebase Auth, Firestore, Storage
 - Zustand
 - Schedule-X
 - React Toastify
 - Testing Library + Jest
 
-## Project Structure
-
-- src/pages: route-level pages (login, home, chat, schedule, quiz)
-- src/components/home: dashboard modules (chat, schedule, quiz, profile, popups)
-- src/components/dblibs: Firebase config, uploads, user store
-- src/components/notification: toast container
-
-## Local Setup
+## Running locally
 
 ### Prerequisites
 
 - Node.js 18+
 - npm 9+
-- A Firebase project
+- A Firebase project if you want to use real cloud services
 
-### Install and run
+### Standard local run
 
 ```bash
 npm install
 npm start
 ```
 
-### Run with Firebase emulators
+### Local Firebase emulator run
 
-This project can run against the local Firebase Emulator Suite for Auth, Firestore, and Storage.
+This repo can also run against local Firebase emulators.
+Do take care to take care of the bugs that appears when testing locally, this was only meant to be ran and deployed on Firebase completely years back.
 
 ```bash
 npm install
@@ -109,60 +64,29 @@ npm run local
 
 That starts:
 
-- the React app on `http://localhost:3000`
-- Firebase emulators on `9099` (Auth), `8080` (Firestore), and `9199` (Storage)
+- React app at `http://localhost:3000`
+- Firebase Auth emulator on `9099`
+- Firestore emulator on `8080`
+- Storage emulator on `9199`
 - Emulator UI on `http://localhost:4000`
 
-When running locally, the app automatically connects to the emulators while on `localhost`.
-Google sign-in is disabled in emulator mode, so use email/password for local testing.
+When running on `localhost`, the app automatically connects to the emulators.
+Google sign-in is disabled in emulator mode, so use email/password locally.
 
-### Build
+## Build and tests
 
 ```bash
 npm run build
-```
-
-### Run tests
-
-```bash
 npm test -- --watchAll=false
 ```
 
-## Deployment (GitHub Pages)
+## Deployment note
 
-This project is configured with:
+The repository includes GitHub Pages deployment scripts, but because this is an archived project, treat deployment as optional.
+If you do deploy it, update the `homepage` field in [package.json](package.json) to match the new repo.
 
-- homepage in package.json
-- predeploy script: builds the project
-- deploy script: publishes build folder via gh-pages
+## Firebase notes
 
-Deploy with:
-
-```bash
-npm run deploy
-```
-
-## Firebase Setup Notes
-
-1. Enable Authentication providers (Email/Password and Google).
-2. Create Firestore database.
-3. Create Storage bucket for avatar uploads.
-4. Update Firebase config in `src/components/dblibs/firebase-config.js`.
-5. Add Firestore security rules suitable for your demo.
-
-For local development, the included `firestore.rules` and `storage.rules` are permissive for authenticated users only.
-
-## Testing Coverage
-
-Added focused tests for:
-
-- Protected route behavior (authenticated vs unauthenticated)
-- Home module interaction (create-room popup flow)
-
-## Next Improvements
-
-- Add multi-room chat and member management
-- Persist schedule events to Firestore
-- Add route-level loading skeletons
-- Improve accessibility labels and keyboard navigation
-- Add end-to-end tests (Playwright/Cypress)
+- Update Firebase config in `src/components/dblibs/firebase-config.js` for your own project.
+- Auth, Firestore, and Storage rules are included for local/demo use.
+- For a real public deployment, tighten rules before exposing it.
