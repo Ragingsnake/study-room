@@ -17,15 +17,7 @@ This is an older project I built around 2 years ago to explore a collaborative s
 
 ## Current status
 
-This project is not being actively developed.
-
-It is best described as:
-
-- an archived experimental project
-- a frontend-heavy prototype
-- a useful portfolio sample for showing React, Firebase, routing, and state management experience
-
-If you show it in a portfolio, be clear that it is a legacy project and not a production app.
+This project is archived and only meant to be reviewed for other purposes.
 
 ## Tech Stack
 
@@ -79,14 +71,3 @@ Google sign-in is disabled in emulator mode, so use email/password locally.
 npm run build
 npm test -- --watchAll=false
 ```
-
-## Deployment note
-
-The repository includes GitHub Pages deployment scripts, but because this is an archived project, treat deployment as optional.
-If you do deploy it, update the `homepage` field in [package.json](package.json) to match the new repo.
-
-## Firebase notes
-
-- Update Firebase config in `src/components/dblibs/firebase-config.js` for your own project.
-- Auth, Firestore, and Storage rules are included for local/demo use.
-- For a real public deployment, tighten rules before exposing it.
