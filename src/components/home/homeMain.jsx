@@ -41,7 +41,7 @@ export const HomeMain = () => {
             <img src = {"./png/filter.png"} alt=""/>
 
             {open && <div className="content">
-                <p>Lorem ipsum...</p>
+                <p>Quick filters are planned here: active rooms, friends-only rooms, and topic tags.</p>
             </div>}
 
             </button>

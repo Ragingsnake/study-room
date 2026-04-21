@@ -2,7 +2,7 @@ import {Notification} from '../components/notification/notification.jsx';
 import './login.css';
 
 import { toast } from 'react-toastify';
-import {auth, provider, db} from '../components/dblibs/firebase-config.js';
+import {auth, provider, db, isUsingFirebaseEmulators} from '../components/dblibs/firebase-config.js';
 import { uploadImage } from '../components/dblibs/uploadImage.js';
 import {onAuthStateChanged, signInWithPopup} from 'firebase/auth';
 import {
@@ -21,7 +21,7 @@ export const Auth = (props) => {
         file:null,
         url:""
     });
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
 
     const handleAvatar = e => {
         if (e.target.files[0])
@@ -32,11 +32,20 @@ export const Auth = (props) => {
     }
 
     const signInWithGoogle = async () => {
+        if (isUsingFirebaseEmulators) {
+            toast.info('Google sign-in is disabled in local emulator mode. Use email/password instead.');
+            return;
+        }
+
+        setLoading(true);
         try {
             await signInWithPopup(auth, provider);
         }
         catch(err) {
             toast.error(err.message);
+        }
+        finally {
+            setLoading(false);
         }
     }
 
@@ -46,24 +55,28 @@ export const Auth = (props) => {
         const formData = new FormData(e.target);
         const {email, password} = Object.fromEntries(formData);
 
-        await signInWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
             props.fetchUserInfo(user.uid);
-          })
-          .catch((err) => {
+        }
+        catch (err) {
             toast.error(err.message);
-          });
+        }
+        finally {
+            setLoading(false);
+        }
     }
 
     const handleRegister = async(e) => {
         e.preventDefault();
+        setLoading(true);
         const formData = new FormData(e.target);
         const {username, email, password} = Object.fromEntries(formData);
 
         try {
             const res = await createUserWithEmailAndPassword(auth, email, password);
-            const imgUrl = "https://firebasestorage.googleapis.com/v0/b/testyappayapp...7b799e79";
+            let imgUrl = "https://firebasestorage.googleapis.com/v0/b/testyappayapp...7b799e79";
 
             if (avatar.file)
                 imgUrl = await uploadImage(avatar.file);
@@ -90,6 +103,9 @@ export const Auth = (props) => {
         {
             toast.error(err.message);
         }
+        finally {
+            setLoading(false);
+        }
     }
 
     return <div className = "login">
@@ -98,8 +114,9 @@ export const Auth = (props) => {
             <form onSubmit={handleNormalLogin}>
                 <input type = "text" placeholder='Email' name = "email"/>
                 <input type = "password" placeholder='Password' name = "password"/>
-                <button>Sign In</button>
-                <button type = "button" className = "specialButton" onClick={signInWithGoogle}>Sign in With Google Account</button>
+                <button disabled={loading}>Sign In</button>
+                <button type = "button" className = "specialButton" onClick={signInWithGoogle} disabled={loading || isUsingFirebaseEmulators}>Sign in With Google Account</button>
+                {isUsingFirebaseEmulators && <p className="login-note">Google sign-in is turned off while using local emulators.</p>}
             </form>
         </div>
         <div className='separator'>
@@ -114,7 +131,7 @@ export const Auth = (props) => {
                 <input type = "text" placeholder='Username' name = "username"/>
                 <input type = "text" placeholder='Email' name = "email"/>
                 <input type = "password" placeholder='Password' name = "password"/>
-                <button>Register</button>
+                <button disabled={loading}>Register</button>
             </form>
         </div>
     </div>
@@ -125,7 +142,6 @@ export const Login = () => {
     
     useEffect( ()=>{
         const unSub = onAuthStateChanged(auth, (user)=> {
-          console.log(auth.currentUser);
           if (!user)
           {
             resetUserInfo();
@@ -135,13 +151,13 @@ export const Login = () => {
         });
     
         return () => {
-          unSub();
+                    if (typeof unSub === 'function') {
+                            unSub();
+                    }
         }
-      },[fetchUserInfo]);
+            },[fetchUserInfo, resetUserInfo]);
     
-      console.log(currentUser);
-    
-      if (isLoading) return <div>TEST LOADING</div>;
+            if (isLoading) return <div>Loading account...</div>;
   
     return (
         (!currentUser? <div className = "container">

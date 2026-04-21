@@ -3,13 +3,8 @@ import { useUserStore } from '../dblibs/userStore';
 import './mainHub.css';
 import React, {useState} from 'react';
 
-const toggle = (open, setOpen) => {
-    setOpen(!open);
-}
-
 export const MainHub = (props) => {
     const {currentUser} = useUserStore();
-    const [open, setOpen] = useState(false);
     const [collState, setcollState] = useState(false);
     
     const onClick = () => {

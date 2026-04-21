@@ -121,6 +121,11 @@
             flex-direction: column;
             overflow-y: auto;
             gap: 20px;
+
+            .chat_status {
+                opacity: 0.8;
+                font-size: 14px;
+            }
             
             .chat_TextBox {
                 padding: 10px;
@@ -188,6 +193,12 @@
                 height: 30px;
             }
 
+        }
+
+        .chat_error {
+            color: #ffb7b7;
+            font-size: 13px;
+            padding: 0 15px 10px;
         }
     }
 }

@@ -1,6 +1,5 @@
-import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
-
-const storage = getStorage();
+import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
+import { storage } from "./firebase-config";
 
 export const uploadImage = async(file) => {
   const date = new Date();
